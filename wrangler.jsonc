@@ -1,0 +1,53 @@
+{
+  // NimeHub: frontend TanStack Start (SSR) + API proxy dalam SATU Worker.
+  // Build dulu: NITRO_PRESET=cloudflare-module npm run build
+  // Mencerminkan .output/server/wrangler.json hasil generate Nitro
+  // (no_bundle multi-module); find_additional_modules wajib agar 84 modul
+  // chunk di .output/server ikut terupload, bukan hanya index.mjs.
+  "name": "nimehub",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "nimehub.my.id/*", "zone_name": "nimehub.my.id" },
+    { "pattern": "www.nimehub.my.id/*", "zone_name": "nimehub.my.id" }
+  ],
+  "main": ".output/server/index.mjs",
+  "compatibility_date": "2025-09-27",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".output/public"
+  },
+  // Sumber fitur tambahan (berita, karakter, countdown, top search) yang
+  // dibaca extras.server.ts dari environment. Harus tinggal di config ini:
+  // var yang hanya dipasang di dashboard terhapus oleh wrangler deploy
+  // tanpa --keep-vars, dan /berita kembali kosong.
+  "vars": {
+    "EXTRAS_URL": "https://contoh-sumber-extras.example",
+    // Clerk: isi publishable key instance kamu (pk_test untuk lokal,
+    // pk_live untuk production). Publishable key aman publik.
+    // CLERK_SECRET_KEY tidak pernah di sini: ia secret Worker
+    // (wrangler secret), bertahan antar deploy.
+    "VITE_CLERK_PUBLISHABLE_KEY": "pk_live_GANTI_DENGAN_PUBLISHABLE_KEY_CLERK_KAMU",
+    "CLERK_SIGN_IN_URL": "/masuk",
+    "CLERK_SIGN_UP_URL": "/daftar"
+  },
+  "ai": { "binding": "AI" },
+  // Aktivitas akun (riwayat + watchlist tersinkron antarperangkat):
+  // D1 nimehub-activity, diakses hanya lewat /api/activity/* dengan
+  // sesi Clerk valid (user_id = sub token terverifikasi).
+  "d1_databases": [
+    {
+      "binding": "ACTIVITY_DB",
+      "database_name": "nimehub-activity",
+      "database_id": "GANTI_DENGAN_DATABASE_ID_D1_KAMU"
+    }
+  ],
+  "no_bundle": true,
+  "find_additional_modules": true,
+  "rules": [
+    {
+      "type": "ESModule",
+      "globs": ["**/*.mjs", "**/*.js"]
+    }
+  ]
+}
