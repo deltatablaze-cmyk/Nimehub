@@ -1,0 +1,924 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-raised: var(--surface-raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-dim: var(--ink-dim);
+  --color-ink-faint: var(--ink-faint);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-dim: var(--accent-dim);
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: #dedede;
+  --color-chart-2: #a7a7a7;
+  --color-chart-3: #686868;
+  --color-chart-4: #ffffff;
+  --color-chart-5: #e11d48;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root,
+.dark {
+  --radius: 0.75rem;
+
+  /* Dark mode Noir Palette */
+  --canvas: #080808;
+  --surface: #121212;
+  --surface-hover: #1b1b1b;
+  --surface-raised: #242424;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.2);
+  --ink: #f3f3f3;
+  --ink-dim: #a7a7a7;
+  --ink-faint: #686868;
+  --accent-strong: #ffffff;
+  --accent-dim: #9d9d9d;
+
+  --background: #080808;
+  --foreground: #f3f3f3;
+  --card: #121212;
+  --card-foreground: #f3f3f3;
+  --popover: #151515;
+  --popover-foreground: #f3f3f3;
+  --primary: #e11d48;
+  --primary-foreground: #ffffff;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #f3f3f3;
+  --muted: #161616;
+  --muted-foreground: #a7a7a7;
+  --accent: #222222;
+  --accent-foreground: #ffffff;
+  --highlight: #dedede;
+  --highlight-foreground: #080808;
+  --destructive: #e11d48;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #e11d48;
+  --sidebar: #0e0e0e;
+  --sidebar-foreground: #f3f3f3;
+  --sidebar-primary: #e11d48;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1a1a1a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #e11d48;
+}
+
+html:not(.dark) {
+  /* Light mode Luminous, Crisp Anime Palette */
+  --canvas: #f8fafc;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+  --surface-raised: #e2e8f0;
+  --line: rgba(15, 23, 42, 0.08);
+  --line-strong: rgba(15, 23, 42, 0.16);
+  --ink: #0f172a;
+  --ink-dim: #475569;
+  --ink-faint: #94a3b8;
+  --accent-strong: #020617;
+  --accent-dim: #64748b;
+
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #e11d48;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #f1f5f9;
+  --accent-foreground: #0f172a;
+  --highlight: #0f172a;
+  --highlight-foreground: #ffffff;
+  --destructive: #e11d48;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #e11d48;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #e11d48;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #e11d48;
+}
+
+@layer base {
+  *:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    background-color: var(--color-canvas);
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .dark body {
+    background-image: radial-gradient(
+      circle at 15% 0%,
+      rgba(255, 255, 255, 0.035),
+      transparent 28rem
+    );
+  }
+
+  html:not(.dark) body {
+    background-image: radial-gradient(
+      circle at 15% 0%,
+      rgba(225, 29, 72, 0.035),
+      transparent 32rem
+    );
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  .hero-slide {
+    backface-visibility: hidden;
+  }
+
+  .noir-frame {
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow:
+      0 4px 20px -2px rgba(15, 23, 42, 0.05),
+      0 2px 6px -1px rgba(15, 23, 42, 0.03);
+  }
+
+  .dark .noir-frame {
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.055), transparent 38%), var(--color-surface);
+    border: 1px solid var(--color-line);
+    box-shadow:
+      0 22px 70px rgba(0, 0, 0, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  }
+
+  .noir-kicker {
+    color: var(--color-ink-faint);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .noir-section-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--color-line);
+    padding-bottom: 0.75rem;
+  }
+
+  .noir-section-title::after {
+    content: "";
+    width: 2.5rem;
+    height: 2px;
+    background: var(--primary);
+    flex: 0 0 auto;
+  }
+
+  .noir-button,
+  .noir-button-secondary,
+  .noir-interactive {
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease,
+      background-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .noir-button:hover,
+  .noir-button-secondary:hover {
+    transform: translateY(-1px);
+  }
+
+  .noir-button:active,
+  .noir-button-secondary:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .noir-button-secondary {
+    background-color: var(--secondary);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+  }
+
+  .noir-button-secondary:hover {
+    background-color: var(--accent);
+    border-color: var(--color-line-strong);
+    color: var(--foreground);
+  }
+
+  .dark .noir-button-secondary {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--color-ink);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .dark .noir-button-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--border);
+    color: #ffffff;
+  }
+
+  .noir-interactive:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-line-strong);
+    box-shadow: 0 12px 30px -4px rgba(15, 23, 42, 0.1);
+  }
+
+  .dark .noir-interactive:hover {
+    border-color: var(--color-line-strong);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.26);
+  }
+
+  .glass {
+    background-color: color-mix(in oklch, var(--color-background) 85%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .press-soft {
+    transition:
+      transform 0.15s ease,
+      opacity 0.15s ease;
+  }
+  .press-soft:active {
+    transform: scale(0.97);
+    opacity: 0.9;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    height: 5px;
+    width: 5px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(15, 23, 42, 0.16);
+    border-radius: 10px;
+  }
+  .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(15, 23, 42, 0.28);
+  }
+  .dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  input[type="range"].accent-range {
+    -webkit-appearance: none;
+    background: transparent;
+  }
+  input[type="range"].accent-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 12px;
+    width: 12px;
+    border-radius: 0;
+    background: var(--color-accent);
+    cursor: pointer;
+  }
+
+  .edge-fade {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 24px,
+      black calc(100% - 24px),
+      transparent
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 24px,
+      black calc(100% - 24px),
+      transparent
+    );
+  }
+
+  .text-shadow-soft {
+    text-shadow: 0 2px 16px color-mix(in oklch, var(--color-background) 70%, transparent);
+  }
+
+  .card-lift {
+    transition:
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s ease;
+  }
+  @media (hover: hover) {
+    .card-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px -18px color-mix(in oklch, var(--color-foreground) 30%, transparent);
+    }
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translate3d(-100%, 0, 0) skewX(-20deg);
+  }
+  100% {
+    transform: translate3d(200%, 0, 0) skewX(-20deg);
+  }
+}
+
+@keyframes fade-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-down-x {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) translateX(-50%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateX(-50%);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scaleY(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes accent-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.25;
+  }
+}
+
+.watch-player-shell {
+  isolation: isolate;
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.watch-player-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background: radial-gradient(circle at 50% 0%, rgba(222, 222, 222, 0.08), transparent 42%);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.watch-player-shell:hover::after {
+  opacity: 1;
+}
+/* UI bersih saat pause: gradasi hover ikut hilang bersama kontrol. */
+.watch-player-shell:has(.video-js.vjs-user-inactive)::after {
+  opacity: 0 !important;
+}
+
+.watch-player-shell .video-js {
+  width: 100%;
+  max-width: 100%;
+}
+
+.watch-player-shell .vjs-tech {
+  object-fit: contain;
+}
+
+/* Tombol play besar awal + kontras di adegan terang */
+.watch-player-shell .vjs-big-play-button {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.95), rgba(59, 130, 246, 0.92));
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.watch-player-shell .video-js:hover .vjs-big-play-button,
+.watch-player-shell .vjs-big-play-button:focus {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 1), rgba(59, 130, 246, 0.97));
+}
+
+/* Control bar native disamaratakan gaya embed: overlay gradasi
+   transparan (bukan strip hitam solid), tinggi sama shell kita,
+   progress biru/ungu, waktu kini/total, pill kualitas. */
+.watch-player-shell .video-js .vjs-control-bar {
+  height: auto;
+  min-height: 56px;
+  padding: 2px 10px 4px;
+  align-items: center;
+  align-content: flex-end;
+  flex-wrap: wrap;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.82));
+  font-family: "Nunito Sans", system-ui, sans-serif;
+  font-size: 12px;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+/* Bersih saat pause: bawaan Video.js hanya menyembunyikan control
+   bar saat memutar (vjs-playing); kita sembunyikan juga saat pause
+   sesudah pernah memutar, dikendalikan userActive(false) dari
+   timer fade 2,5 dtk. Pill kualitas di dalam bar ikut hilang. */
+.watch-player-shell .video-js.vjs-user-inactive .vjs-control-bar {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.watch-player-shell .video-js.vjs-user-inactive {
+  cursor: none;
+}
+.watch-player-shell .video-js .vjs-control-bar .vjs-button {
+  width: 44px;
+  height: 44px;
+}
+.watch-player-shell .video-js .vjs-control-bar .vjs-icon-placeholder::before {
+  font-size: 22px;
+  line-height: 44px;
+}
+.watch-player-shell .video-js .vjs-current-time,
+.watch-player-shell .video-js .vjs-duration,
+.watch-player-shell .video-js .vjs-time-divider,
+.watch-player-shell .video-js.vjs-layout-small .vjs-current-time,
+.watch-player-shell .video-js.vjs-layout-small .vjs-duration,
+.watch-player-shell .video-js.vjs-layout-small .vjs-time-divider,
+.watch-player-shell .video-js.vjs-layout-x-small .vjs-current-time,
+.watch-player-shell .video-js.vjs-layout-x-small .vjs-duration,
+.watch-player-shell .video-js.vjs-layout-x-small .vjs-time-divider {
+  display: flex !important;
+  align-items: center;
+  padding: 0 2px;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.watch-player-shell .vjs-current-time-display,
+.watch-player-shell .vjs-duration-display {
+  display: block;
+  line-height: 1;
+}
+.watch-player-shell .video-js .vjs-remaining-time {
+  display: none;
+}
+.watch-player-shell .video-js .vjs-control-bar .vjs-progress-control {
+  /* Seek garis penuh di atas baris kontrol, seperti embed. */
+  order: -1;
+  flex: 1 1 100%;
+  width: 100%;
+  min-width: 100%;
+  height: 18px;
+  align-items: center;
+  padding: 0 2px;
+  margin: 0;
+}
+.watch-player-shell .video-js .vjs-progress-control .vjs-progress-holder {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.watch-player-shell .video-js .vjs-play-progress {
+  background: linear-gradient(to right, #6366f1, #3b82f6);
+  border-radius: 3px;
+}
+.watch-player-shell .video-js .vjs-play-progress::before {
+  font-size: 14px;
+  line-height: 6px;
+  color: #3b82f6;
+}
+.watch-player-shell .video-js .vjs-load-progress {
+  background: rgba(255, 255, 255, 0.25);
+}
+/* Tombol perbesar selalu pojok kanan bawah player native: elemen
+   terakhir control bar didorong margin otomatis ke tepi kanan
+   (pill kualitas disisipkan sebelum tombol ini, tidak menutupinya).
+   Target sentuh 44px dari aturan .vjs-button di atas. */
+.watch-player-shell .video-js .vjs-control-bar .vjs-fullscreen-control {
+  margin-left: auto;
+  order: 99;
+}
+.watch-player-shell .nh-quality-pill {
+  flex: 0 0 auto;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 5px 9px;
+  margin: 0 4px;
+  border-radius: 9999px;
+  color: #fff;
+  white-space: nowrap;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.85), rgba(59, 130, 246, 0.85));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.watch-player-shell video {
+  filter: saturate(1.04) contrast(1.02);
+  transition:
+    opacity 300ms ease,
+    filter 300ms ease;
+}
+
+.buffer-loader {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  filter: drop-shadow(0 0 18px rgba(222, 222, 222, 0.22));
+}
+
+.buffer-loader span {
+  width: 8%;
+  height: 24%;
+  background: var(--color-accent);
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  opacity: 0;
+  border-radius: 50px;
+  animation: accent-fade 1s linear infinite;
+}
+
+.buffer-loader span:nth-child(1) {
+  transform: rotate(0deg) translate(0, -130%);
+  animation-delay: 0s;
+}
+.buffer-loader span:nth-child(2) {
+  transform: rotate(30deg) translate(0, -130%);
+  animation-delay: -1.1s;
+}
+.buffer-loader span:nth-child(3) {
+  transform: rotate(60deg) translate(0, -130%);
+  animation-delay: -1s;
+}
+.buffer-loader span:nth-child(4) {
+  transform: rotate(90deg) translate(0, -130%);
+  animation-delay: -0.9s;
+}
+.buffer-loader span:nth-child(5) {
+  transform: rotate(120deg) translate(0, -130%);
+  animation-delay: -0.8s;
+}
+.buffer-loader span:nth-child(6) {
+  transform: rotate(150deg) translate(0, -130%);
+  animation-delay: -0.7s;
+}
+.buffer-loader span:nth-child(7) {
+  transform: rotate(180deg) translate(0, -130%);
+  animation-delay: -0.6s;
+}
+.buffer-loader span:nth-child(8) {
+  transform: rotate(210deg) translate(0, -130%);
+  animation-delay: -0.5s;
+}
+.buffer-loader span:nth-child(9) {
+  transform: rotate(240deg) translate(0, -130%);
+  animation-delay: -0.4s;
+}
+.buffer-loader span:nth-child(10) {
+  transform: rotate(270deg) translate(0, -130%);
+  animation-delay: -0.3s;
+}
+.buffer-loader span:nth-child(11) {
+  transform: rotate(300deg) translate(0, -130%);
+  animation-delay: -0.2s;
+}
+.buffer-loader span:nth-child(12) {
+  transform: rotate(330deg) translate(0, -130%);
+  animation-delay: -0.1s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Efek border profil (avatar dan kartu komentar)
+   Dipakai bersama .nt-frame (pembungkus) dan .nt-frame-inner (isi).
+   ========================================================================== */
+@property --nt-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes nt-spin {
+  to {
+    --nt-angle: 360deg;
+  }
+}
+
+@keyframes nt-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.nt-frame {
+  position: relative;
+  padding: var(--nt-frame-w, 2px);
+  border-radius: var(--nt-frame-r, 0.9rem);
+}
+
+.nt-frame-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--nt-frame-r, 0.9rem) - var(--nt-frame-w, 2px));
+  background: var(--card);
+}
+
+.nt-border-none {
+  background: var(--border);
+}
+
+.nt-border-neon {
+  background: linear-gradient(135deg, oklch(0.82 0.14 215), oklch(0.62 0.2 265));
+  box-shadow:
+    0 0 14px -3px oklch(0.75 0.15 230 / 0.75),
+    0 0 2px oklch(0.85 0.12 215 / 0.8);
+}
+
+.nt-border-sakura {
+  background: linear-gradient(135deg, #ffb7d5, #ff7eb6, #ffd1e8, #ff9ccb);
+  background-size: 220% 220%;
+  animation: nt-shift 8s ease infinite;
+  box-shadow: 0 0 14px -4px rgba(255, 126, 182, 0.65);
+}
+
+.nt-border-sunset {
+  background: linear-gradient(120deg, #ff7a18, #ff2e63, #8e2de2, #ff7a18);
+  background-size: 300% 300%;
+  animation: nt-shift 6s linear infinite;
+  box-shadow: 0 0 16px -4px rgba(255, 46, 99, 0.6);
+}
+
+.nt-border-aurora {
+  background: conic-gradient(from var(--nt-angle), #22d3ee, #a78bfa, #34d399, #22d3ee);
+  animation: nt-spin 5s linear infinite;
+  box-shadow: 0 0 16px -4px rgba(52, 211, 153, 0.55);
+}
+
+.nt-border-gold {
+  background: linear-gradient(110deg, #b8860b, #ffd700, #fff3a8, #ffd700, #b8860b);
+  background-size: 250% 250%;
+  animation: nt-shift 4s linear infinite;
+  box-shadow: 0 0 16px -4px rgba(255, 215, 0, 0.6);
+}
+
+.nt-border-royal {
+  background: conic-gradient(from var(--nt-angle), #ff2e63, #ffd700, #22d3ee, #a78bfa, #ff2e63);
+  animation: nt-spin 3.5s linear infinite;
+  box-shadow:
+    0 0 20px -3px rgba(255, 215, 0, 0.55),
+    0 0 32px -10px rgba(255, 46, 99, 0.65);
+}
+
+.nt-owner-name {
+  background: linear-gradient(90deg, #ffd700, #ff7a18, #ff2e63, #ffd700);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: nt-shift 5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-border-sakura,
+  .nt-border-sunset,
+  .nt-border-aurora,
+  .nt-border-gold,
+  .nt-border-royal,
+  .nt-owner-name {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Mode ringan HP/Android: kurangi animasi & efek berat di layar kecil/sentuh.
+   Laptop/desktop (layar lebar + pointer halus) tidak tersentuh aturan ini,
+   animasinya tetap normal seperti semula. Spinner loading (animate-spin,
+   buffer-loader) sengaja dipertahankan sebagai umpan balik penting.
+   ========================================================================== */
+@media (max-width: 767px), (pointer: coarse) and (max-width: 1024px) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Animasi masuk/keluar modal & dropdown jadi instan */
+  .animate-in,
+  .animate-out,
+  .animate-accordion-down,
+  .animate-accordion-up {
+    animation-duration: 0.01ms !important;
+  }
+
+  /* Animasi dekoratif berulang dimatikan: skeleton pulse, bounce, ping,
+     spin lambat dekoratif, shimmer, border gradien profil bergerak */
+  .animate-pulse,
+  .animate-bounce,
+  .animate-ping,
+  .animate-spin-slow,
+  .nt-border-sakura,
+  .nt-border-sunset,
+  .nt-border-aurora,
+  .nt-border-gold,
+  .nt-border-royal,
+  .nt-owner-name {
+    animation: none !important;
+  }
+
+  /* Backdrop blur sangat berat di GPU HP saat scroll: matikan.
+     Latar semi-transparannya tetap ada, jadi teks tetap terbaca. */
+  [class*="backdrop-blur"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Hover scale/lift tidak relevan di layar sentuh dan bisa lengket */
+  [class*="hover:scale"]:hover,
+  [class*="hover:-translate"]:hover,
+  .card-lift:hover {
+    transform: none !important;
+  }
+
+  /* Bayangan besar dikecilkan, filter video dimatikan */
+  .shadow-xl,
+  .shadow-2xl {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+  }
+  .watch-player-shell {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
+  }
+  .watch-player-shell video {
+    filter: none !important;
+  }
+
+  /* Control bar player di HP: tombol (termasuk lompat -10s/+10s) dan
+     seek bar harus cukup besar untuk jari. Bawaan Video.js ~30px,
+     terlalu kecil dan seek bar sulit digeser tepat. */
+  .watch-player-shell .video-js .vjs-control-bar {
+    height: auto;
+    min-height: 48px;
+    font-size: 12px;
+  }
+  .watch-player-shell .video-js .vjs-control-bar .vjs-button {
+    min-width: 44px;
+    width: 44px;
+  }
+  .watch-player-shell .video-js .vjs-control-bar .vjs-progress-control {
+    min-width: 100%;
+  }
+  .watch-player-shell .video-js .vjs-progress-control .vjs-progress-holder {
+    height: 6px;
+  }
+  .watch-player-shell .video-js .vjs-play-progress::before {
+    font-size: 14px;
+    line-height: 6px;
+  }
+  /* Ruang control bar HP sempit: volume slider & sisa waktu
+     disembunyikan agar tombol skip tidak terdorong keluar. */
+  .watch-player-shell .vjs-volume-panel,
+  .watch-player-shell .video-js .vjs-remaining-time {
+    display: none;
+  }
+
+  /* Rak/seksi di bawah fold tidak dirender browser sampai dekat
+     viewport: scroll + hidrasi awal HP jauh lebih ringan. */
+  .home-defer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 430px;
+  }
+}
